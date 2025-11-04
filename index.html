@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>France GDPS V - Demonlist</title>
+    <link rel="icon" href="https://static.wikia.nocookie.net/geometry-dash-unofficial/images/3/36/Extreme_Demon.png/revision/latest/scale-to-width-down/220?cb=20180214082927" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET CSS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        .type-label-lg {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .demon-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .demon-creator {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== MAIN STYLES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #ff6b6b, #ffa36b, #ffde6b, #6bff8e, #6bd4ff, #a36bff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 8s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; top: 20%; left: 10%; animation-duration: 20s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; top: 60%; left: 80%; animation-duration: 25s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; top: 80%; left: 30%; animation-duration: 15s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; top: 40%; left: 50%; animation-duration: 30s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; top: 10%; left: 70%; animation-duration: 18s; }
+        .particle:nth-child(6) { width: 6px; height: 6px; top: 70%; left: 20%; animation-duration: 22s; }
+        .particle:nth-child(7) { width: 3px; height: 3px; top: 30%; left: 90%; animation-duration: 28s; }
+        .particle:nth-child(8) { width: 5px; height: 5px; top: 50%; left: 5%; animation-duration: 17s; }
+        .particle:nth-child(9) { width: 4px; height: 4px; top: 85%; left: 60%; animation-duration: 24s; }
+        .particle:nth-child(10) { width: 6px; height: 6px; top: 15%; left: 40%; animation-duration: 19s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-40px) translateX(20px); }
+            75% { transform: translateY(-20px) translateX(10px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b6b, #6b6bff);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff6b6b, #6b6bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav__tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav__tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav__tab:hover::before {
+            left: 100%;
+        }
+
+        .nav__tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav__tab.active {
+            background: rgba(107, 107, 255, 0.2);
+            box-shadow: 0 0 15px rgba(107, 107, 255, 0.3);
+        }
+
+        .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .nav__actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav__icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav__icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .discord-btn {
+            background: linear-gradient(135deg, #5865F2, #4752c4);
+        }
+
+        .discord-btn:hover {
+            background: linear-gradient(135deg, #4752c4, #5865F2);
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4);
+        }
+
+        .nav__cta {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e6b);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .nav__cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6b6bff, #8e6bff);
+            box-shadow: 0 4px 15px rgba(107, 107, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(107, 107, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.5);
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #6b6bff, #8e6bff);
+            box-shadow: 0 4px 15px rgba(107, 107, 255, 0.3);
+        }
+
+        /* ===== CARDS ===== */
+        .demon-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .demon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(107, 107, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .demon-card:hover::before {
+            opacity: 1;
+        }
+
+        .demon-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(107, 107, 255, 0.3);
+        }
+
+        .demon-rank {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 2;
+        }
+
+        .demon-image {
+            height: 180px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .demon-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .demon-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.03) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .difficulty {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .difficulty.easy {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .difficulty.medium {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .difficulty.hard {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .difficulty.insane {
+            background: rgba(156, 39, 176, 0.2);
+            color: #9c27b0;
+            border: 1px solid rgba(156, 39, 176, 0.3);
+        }
+
+        .difficulty.extreme {
+            background: rgba(103, 58, 183, 0.2);
+            color: #673ab7;
+            border: 1px solid rgba(103, 58, 183, 0.3);
+        }
+
+        .demon-info {
+            padding: 1.5rem;
+        }
+
+        .demon-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .animate-fade-in {
+            animation: fadeIn 1s ease forwards;
+            opacity: 0;
+        }
+
+        .animate-fade-in-delay {
+            animation: fadeIn 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .animate-fade-in-delay-2 {
+            animation: fadeIn 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cube-animation {
+            perspective: 1000px;
+            width: 150px;
+            height: 150px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 10s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(107, 107, 255, 0.1), rgba(255, 107, 107, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .front { transform: translateZ(75px); }
+        .back { transform: translateZ(-75px) rotateY(180deg); }
+        .right { transform: translateX(75px) rotateY(90deg); }
+        .left { transform: translateX(-75px) rotateY(-90deg); }
+        .top { transform: translateY(-75px) rotateX(90deg); }
+        .bottom { transform: translateY(75px) rotateX(-90deg); }
+
+        @keyframes rotate {
+            0% { transform: rotateX(0) rotateY(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-arrow::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 2px;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            padding: 100px 2rem 2rem;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .demon-list-section {
+            padding: 5rem 0;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .demon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* ===== LEADERBOARD ===== */
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .leaderboard-table th {
+            background: rgba(107, 107, 255, 0.1);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .leaderboard-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .leaderboard-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .leaderboard-rank {
+            font-weight: 700;
+            width: 80px;
+        }
+
+        .rank-1 { color: gold; }
+        .rank-2 { color: silver; }
+        .rank-3 { color: #cd7f32; }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .player-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6b6bff, #ff6b6b);
+        }
+
+        .player-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-value {
+            font-weight: 600;
+        }
+
+        /* ===== ROULETTE ===== */
+        .roulette-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .roulette-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .roulette-options {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-label:hover {
+            color: #6b6bff;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #6b6bff;
+        }
+
+        .roulette-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .roulette-result {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .selected-demon {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            align-items: center;
+            text-align: left;
+        }
+
+        .selected-demon-image {
+            width: 200px;
+            height: 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+
+        .selected-demon-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .demon-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .save-load-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(10, 10, 20, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul li a {
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            color: #6b6bff;
+            padding-left: 5px;
+        }
+
+        .footer-logo h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff6b6b, #6b6bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-description {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav__actions {
+                margin-top: 1rem;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .filters {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .footer-section {
+                text-align: center;
+            }
+            
+            .roulette-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .selected-demon {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-description {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .leaderboard-table {
+                font-size: 0.9rem;
+            }
+            
+            .leaderboard-table th,
+            .leaderboard-table td {
+                padding: 1rem;
+            }
+            
+            .player-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Modal des détails */
+.demon-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.demon-modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid rgba(107, 107, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.modal-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.close-modal {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.modal-video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.modal-video iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.modal-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-label {
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.detail-value {
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .modal-body {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-title {
+        font-size: 1.5rem;
+    }
+}
+
+.video-alternative {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.video-placeholder {
+    text-align: center;
+    color: white;
+}
+
+.modal-video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex !important; /* Force l'affichage */
+    align-items: center;
+    justify-content: center;
+}
+
+.video-alternative {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.video-placeholder {
+    text-align: center;
+    color: white;
+    width: 100%;
+}
+    </style>
+</head>
+<body id="app">
+    <!--arrière-plan -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <div class="logo-text">
+                <h2>FRANCE GDPS</h2>
+                <p>Demonlist de France GDPS</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="nav__tab active" href="#" data-page="home">
+                <span class="nav-icon"><i class="fas fa-home"></i></span>
+                <span class="type-label-lg">Accueil</span>
+            </a>
+            <a class="nav__tab" href="#" data-page="list">
+                <span class="nav-icon"><i class="fas fa-list"></i></span>
+                <span class="type-label-lg">Liste des Démon</span>
+            </a>
+            <a class="nav__tab" href="#" data-page="leaderboard">
+                <span class="nav-icon"><i class="fas fa-trophy"></i></span>
+                <span class="type-label-lg">Classement</span>
+            </a>
+            <a class="nav__tab" href="#" data-page="roulette">
+                <span class="nav-icon"><i class="fas fa-random"></i></span>
+                <span class="type-label-lg">Roulette</span>
+            </a>
+            <div class="nav__actions">
+                <button class="nav__icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a class="nav__icon discord-btn" href="https://discord.gg/VwQj64MmWd">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a class="nav__cta type-label-lg" href="https://forms.gle/AUoA1skycu6rNhXFA" target="_blank">
+                    <span>Soumettre un Record</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Page d'accueil -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title animate-fade-in">
+                            <span class="gradient-text">France GDPS</span>
+                            <br>Démon List
+                        </h1>
+                        <p class="hero-description animate-fade-in-delay">
+                            Demonlist de France GDPS V 
+                            Créée par DestrauR
+                        
+                        </p>
+                        <div class="hero-buttons animate-fade-in-delay-2">
+                            <a href="#" class="btn btn-primary" data-page="list">
+                                <span>Voir la Liste</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <a href="https://discord.gg/VwQj64MmWd" class="btn btn-secondary">
+                                <i class="fab fa-discord"></i>
+                                <span>Rejoindre Discord</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-visual">
+    <div id="3d-container" style="width: 200px; height: 200px;"></div>
+</div>
+                <div class="scroll-indicator">
+                    <div class="scroll-arrow"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Page liste des démons -->
+        <section id="list" class="page">
+            <div class="container">
+                <h2 class="section-title">Liste des Démon</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="easy">Facile</button>
+                    <button class="filter-btn" data-filter="hard">Difficile</button>
+                    <button class="filter-btn" data-filter="insane">Insane</button>
+                </div>
+                <div class="demon-grid" id="demon-grid">
+                    <!-- Démons chargés ici -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Page classement -->
+        <section id="leaderboard" class="page">
+            <div class="container">
+                <h2 class="section-title">Classement des Joueurs</h2>
+                <table class="leaderboard-table">
+    <thead>
+        <tr>
+            <th class="leaderboard-rank">#</th>
+            <th>Joueur</th>
+            <th>Démon Vérifié</th>
+            <th>Démon Terminé</th>
+            <th>Progression Actuelle</th>
+        </tr>
+    </thead>
+    <tbody id="leaderboard-body">
+        <!-- Les données sont chargées ici -->
+    </tbody>
+</table>
+            </div>
+        </section>
+        
+        <!-- Page roulette -->
+        <section id="roulette" class="page">
+            <div class="container">
+                <h2 class="section-title">Roulette des Démons</h2>
+                <div class="roulette-container">
+                    <div class="roulette-controls">
+                        <div class="roulette-options">
+                            <h3 style="margin-bottom: 1rem;">Options de la Roulette</h3>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="mainList" checked>
+                                    <span>Main List</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="extendedList">
+                                    <span>Extended List</span>
+                                </label>
+                            </div>
+                            <div class="roulette-buttons">
+                                <button class="btn btn-primary" id="spinRoulette">
+                                    <i class="fas fa-random"></i>
+                                    <span>Tourner la Roulette</span>
+                                </button>
+                                <button class="btn btn-secondary" id="resetRoulette">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Recommencer</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="roulette-options">
+                            <h3 style="margin-bottom: 1rem;">Sauvegarde</h3>
+                            <div class="roulette-buttons">
+                                <button class="btn btn-secondary" id="exportData">
+                                    <i class="fas fa-download"></i>
+                                    <span>Exporter</span>
+                                </button>
+                                <button class="btn btn-secondary" id="importData">
+                                    <i class="fas fa-upload"></i>
+                                    <span>Importer</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="roulette-result" id="rouletteResult" style="display: none;">
+                        <h3 style="margin-bottom: 1.5rem;">Démon Sélectionné</h3>
+                        <div class="selected-demon">
+                            <div class="selected-demon-image">
+                                <img id="selectedDemonImage" src="" alt="Demon Image">
+                            </div>
+                            <div>
+                                <h4 id="selectedDemonName" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></h4>
+                                <p id="selectedDemonDifficulty" style="margin-bottom: 0.5rem;"></p>
+                                <p id="selectedDemonCreator" style="opacity: 0.8;"></p>
+                            </div>
+                        </div>
+                        <div class="demon-actions">
+                            <button class="btn btn-success" id="completeDemon">
+                                <i class="fas fa-check"></i>
+                                <span>Terminer</span>
+                            </button>
+                            <button class="btn btn-danger" id="abandonDemon">
+                                <i class="fas fa-times"></i>
+                                <span>Abandonner</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <h3>FRANCE GDPS</h3>
+                        <p>GDPS France V</p>
+                    </div>
+                    <p class="footer-description">
+                        Demonlist de France GDPS V !
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#" data-page="list">Liste des Démon</a></li>
+                        <li><a href="#" data-page="leaderboard">Classement</a></li>
+                        <li><a href="#" data-page="roulette">Roulette</a></li>
+                        <li><a href="https://forms.gle/AUoA1skycu6rNhXFA">Soumettre un Record</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Communauté</h4>
+                    <ul>
+                        <li><a href="https://discord.gg/VwQj64MmWd">Discord</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Demonlist de France GDPS. Créée par DestrauR</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal des détails du démon -->
+<div id="demonModal" class="demon-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalDemonName">Nom du Démon</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-video" id="modalVideoContainer">
+                <!-- Contenu vidéo ici -->
+            </div>
+            <div class="modal-details">
+                <div class="detail-item">
+                    <span class="detail-label">Difficulté:</span>
+                    <span class="detail-value" id="modalDifficulty">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Créateur:</span>
+                    <span class="detail-value" id="modalCreator">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Vérificateur:</span>
+                    <span class="detail-value" id="modalVerifier">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Joués:</span>
+                    <span class="detail-value" id="modalPlays">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Likes:</span>
+                    <span class="detail-value" id="modalLikes">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Étoiles:</span>
+                    <span class="detail-value" id="modalStars">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+
+  
+
+// cube 3d
+function init3DScene() {
+    console.log("🎮 Cube Jaune VIF avec contours et arêtes noires - GO!");
+    
+    const container = document.getElementById('3d-container');
+    container.innerHTML = '';
+    container.style.display = 'block';
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ 
+        antialias: true,
+        alpha: true  
+    });
+    
+    renderer.setSize(250, 250);
+    renderer.setClearColor(0x000000, 0); 
+    container.appendChild(renderer.domElement);
+
+    // Éclairage
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight.position.set(2, 2, 2);
+    scene.add(directionalLight);
+
+    camera.position.z = 3;
+
+   
+    const geometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+    
+    function createFaceTexture(hasFace = false) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 256;
+        canvas.height = 256;
+        const context = canvas.getContext('2d');
+        
+        
+        context.clearRect(0, 0, 256, 256);
+        
+       
+        context.fillStyle = '#FFD700';
+        context.fillRect(0, 0, 256, 256);
+        
+        
+        context.strokeStyle = '#000000'; 
+        context.lineWidth = 8;
+        context.strokeRect(8, 8, 240, 240);
+        
+        if (hasFace) {
+            
+            context.fillStyle = '#000000'; 
+            context.fillRect(65, 85, 40, 40);   
+            context.fillRect(151, 85, 40, 40);  
+            
+            // Intérieur des yeux (bleu clair)
+            context.fillStyle = '#87CEEB';
+            context.fillRect(70, 90, 30, 30);   // Œil gauche
+            context.fillRect(156, 90, 30, 30);  // Œil droit
+            
+            // Bouche
+            context.strokeStyle = '#000000'; // Contour noir
+            context.lineWidth = 14;
+            context.lineCap = 'round';
+            context.beginPath();
+            context.moveTo(85, 160);
+            context.lineTo(171, 160);
+            context.stroke();
+            
+            // Intérieur bouche
+            context.strokeStyle = '#87CEEB';
+            context.lineWidth = 10;
+            context.lineCap = 'round';
+            context.beginPath();
+            context.moveTo(90, 160);
+            context.lineTo(166, 160);
+            context.stroke();
+        }
+        
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.needsUpdate = true;
+        return texture;
+    }
+
+    // Création matériaux
+    const materials = [
+        new THREE.MeshPhongMaterial({ 
+            map: createFaceTexture(true),
+            shininess: 30,
+            specular: 0x222222
+        }),
+        new THREE.MeshPhongMaterial({ 
+            map: createFaceTexture(false),
+            shininess: 30,
+            specular: 0x222222
+        }),
+        new THREE.MeshPhongMaterial({ 
+            map: createFaceTexture(false),
+            shininess: 30,
+            specular: 0x222222
+        }),
+        new THREE.MeshPhongMaterial({ 
+            map: createFaceTexture(false),
+            shininess: 30,
+            specular: 0x222222
+        }),
+        new THREE.MeshPhongMaterial({ 
+            map: createFaceTexture(false),
+            shininess: 30,
+            specular: 0x222222
+        }),
+        new THREE.MeshPhongMaterial({ 
+            map: createFaceTexture(false),
+            shininess: 30,
+            specular: 0x222222
+        })
+    ];
+    
+    const cube = new THREE.Mesh(geometry, materials);
+    scene.add(cube);
+
+    // arêtes noires
+    const edges = new THREE.EdgesGeometry(geometry);
+    const lineMaterial = new THREE.LineBasicMaterial({ 
+        color: 0x000000, // Arêtes noires
+        linewidth: 2
+    });
+    const wireframe = new THREE.LineSegments(edges, lineMaterial);
+    cube.add(wireframe);
+
+    function animate() {
+        requestAnimationFrame(animate);
+        cube.rotation.x += 0.01;
+        cube.rotation.y += 0.015;
+        cube.rotation.z += 0.008;
+        renderer.render(scene, camera);
+    }
+    animate();
+    
+    console.log("✅ Cube Jaune Vif - Contours et Arêtes Noires - PRÊT !");
+}
+
+init3DScene();
+
+
+    // Données des démons
+    const demons = [
+        {
+            id: 1,
+            name: "Sylvin Durif",
+            difficulty: "insane",
+            creator: "Maxinus",
+            verifier: "LTTFRANCE",
+            image: "https://i.ytimg.com/vi/vaT5Ae6z6OY/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGBMgPyh_MA8=&rs=AOn4CLCoSDsYGpXLolCxjf7UULiO3ROcVQ",
+            plays: 10,
+            likes: 3,
+            stars: 10,
+            videoId: "vaT5Ae6z6OY"
+        },
+        {
+            id: 2,
+            name: "Code X",
+            difficulty: "hard",
+            creator: "Maxinus",
+            verifier: "LTTFRANCE",
+            image: "https://i.ytimg.com/vi/HVg_DqEW-mU/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGH8gHSgTMA8=&rs=AOn4CLAG8h5GKPCjCyQeqFrvf0mydubuVQ",
+            plays: 10,
+            likes: 3,
+            stars: 10,
+            videoId: "HVg_DqEW-mU"
+        },
+        {
+            id: 3,
+            name: "Demon Funk",
+            difficulty: "hard",
+            creator: "Maxinus",
+            verifier: "Maxinus",
+            image: "https://i1.ytimg.com/vi/tD3-GiQuVn4/hqdefault.jpg",
+            plays: 10,
+            likes: 3,
+            stars: 10,
+            videoId: "tD3-GiQuVn4"
+        },
+        {
+            id: 4,
+            name: "AStalkerTalkWithMe",
+            difficulty: "easy",
+            creator: "Maxinus",
+            verifier: "Maxinus",
+            image: "https://i.ytimg.com/vi/70PVb7Ru6k0/sddefault.jpg",
+            plays: 8,
+            likes: 2,
+            stars: 10,
+            videoId: "dQw4w9WgXcQ"
+        }
+    ];
+
+    // Données du classement
+    const leaderboardData = [
+        { 
+            rank: 1, 
+            name: "LTTFRANCE", 
+            verified: ["#1 Insane- Sylvin Durif", "#2 Hard- Hard Code X"],
+            completed: ["#4 Easy - AStalkerTalkWithMe"],
+            progress: ["82% Hard -Demon funk"]
+        },
+        { 
+            rank: 2, 
+            name: "Maxinus", 
+            verified: ["#3 Hard - Demon Funk", "#2 Easy - AStalkerTalkWithMe"],
+            completed: ["Aucun"], 
+            progress: ["58% Hard - Hard Code X"]
+        },
+        { 
+            rank: 3, 
+            name: "BAGUETTE", 
+            verified: ["Aucun"], 
+            completed: ["Aucun"],
+            progress: ["21% Hard - Hard Code X"] 
+        }
+    ];
+
+    // Données de la roulette
+    let rouletteHistory = JSON.parse(localStorage.getItem('rouletteHistory')) || [];
+    let currentDemon = null;
+
+    // Initialisation
+function initializeApp() {
+    initNavigation();
+    renderDemonList();
+    renderLeaderboard();
+    initRoulette();
+    initDarkMode();
+    reattachModalEvents();
+    
+}
+
+document.addEventListener('DOMContentLoaded', initializeApp);
+
+    // Fonction open modal
+    function openDemonModal(demon) {
+    console.log("🎮 Ouverture modal pour:", demon.name);
+    
+    const modal = document.getElementById('demonModal');
+    const modalVideoContainer = document.getElementById('modalVideoContainer');
+    
+    if (!modal) {
+        console.error("❌ Modal non trouvée!");
+        return;
+    }
+    
+    // Contenu vidéo
+    modalVideoContainer.innerHTML = `
+        <div style="text-align: center; padding: 2rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 12px; color: white; border: 2px solid rgba(255,255,255,0.2);">
+            <div>
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🎮</div>
+                <h3 style="margin-bottom: 0.5rem;">${demon.name}</h3>
+                <p style="margin-bottom: 2rem; opacity: 0.8;">Showcase Geometry Dash</p>
+                <a href="https://www.youtube.com/watch?v=${demon.videoId}" 
+                   target="_blank" class="btn btn-primary">
+                   <i class="fab fa-youtube"></i>
+                   Voir sur YouTube
+                </a>
+            </div>
+        </div>
+    `;
+
+    // VerifInfos
+    const elements = {
+        modalDemonName: demon.name,
+        modalDifficulty: demon.difficulty,
+        modalCreator: demon.creator,
+        modalVerifier: demon.verifier,
+        modalPlays: demon.plays?.toLocaleString() || "0",
+        modalLikes: demon.likes?.toLocaleString() || "0", 
+        modalStars: demon.stars || "0"
+    };
+    
+    Object.entries(elements).forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.textContent = value;
+        } else {
+            console.warn("⚠️ Élément non trouvé:", id);
+        }
+    });
+    
+    modal.classList.add('active');
+    console.log("✅ Modal ouverte!");
+}
+
+
+    // 
+    // Rendu liste des démons
+function renderDemonList(filter = 'all') {
+    const demonGrid = document.getElementById('demon-grid');
+    demonGrid.innerHTML = '';
+    
+    const filteredDemons = filter === 'all' ? demons : demons.filter(demon => demon.difficulty === filter);
+    
+    filteredDemons.forEach((demon, index) => {
+        const demonCard = document.createElement('div');
+        demonCard.className = 'demon-card';
+        demonCard.innerHTML = `
+            <div class="demon-rank">#${index + 1}</div>
+            <div class="demon-image">
+                <img src="${demon.image}" alt="${demon.name}" onerror="this.src='https://via.placeholder.com/300x180/333333/ffffff?text=Image+Non+Disponible'">
+                <div class="difficulty ${demon.difficulty}">${demon.difficulty}</div>
+            </div>
+            <div class="demon-info">
+                <h3 class="demon-name">${demon.name}</h3>
+                <div class="demon-creator">Par ${demon.creator}</div>
+                <div class="demon-creator">Vérifié par ${demon.verifier}</div>
+                <div class="demon-stats">
+                    <div class="stat">
+                        <i class="fas fa-play-circle"></i>
+                        <span>${demon.plays.toLocaleString()}</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-heart"></i>
+                        <span>${demon.likes.toLocaleString()}</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span>${demon.stars}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        demonGrid.appendChild(demonCard);
+    });
+    
+    setTimeout(() => {
+        attachCardEvents();
+    }, 100);
+}
+
+
+function attachCardEvents() {
+    console.log("🎴 Attachement des events des cartes...");
+    
+    document.querySelectorAll('.demon-card').forEach((card, index) => {
+        card.style.cursor = 'pointer';
+        
+        card.addEventListener('click', function() {
+            const demonIndex = Array.from(this.parentNode.children).indexOf(this);
+            const demon = demons[demonIndex];
+            
+            console.log("🃏 Clic sur carte:", demon.name);
+            openDemonModal(demon);
+        });
+        
+        // Animation
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('animate-fade-in');
+    });
+    
+    console.log("✅ Events attachés sur", document.querySelectorAll('.demon-card').length, "cartes");
+}
+
+    // Rendu classement
+    function renderLeaderboard() {
+        const leaderboardBody = document.getElementById('leaderboard-body');
+        leaderboardBody.innerHTML = '';
+        
+        leaderboardData.forEach(player => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="leaderboard-rank rank-${player.rank}">${player.rank}</td>
+                <td>
+                    <div class="player-info">
+                        <div class="player-avatar"></div>
+                        <span>${player.name}</span>
+                    </div>
+                </td>
+                <td>${Array.isArray(player.verified) ? player.verified.join('<br>') : player.verified}</td>
+                <td>${Array.isArray(player.completed) ? player.completed.join('<br>') : player.completed}</td>
+                <td>${Array.isArray(player.progress) ? player.progress.join('<br>') : player.progress}</td>
+            `;
+            leaderboardBody.appendChild(row);
+        });
+    }
+
+    // Initialisation de la roulette
+    function initRoulette() {
+        const spinBtn = document.getElementById('spinRoulette');
+        const resetBtn = document.getElementById('resetRoulette');
+        const completeBtn = document.getElementById('completeDemon');
+        const abandonBtn = document.getElementById('abandonDemon');
+        const exportBtn = document.getElementById('exportData');
+        const importBtn = document.getElementById('importData');
+        
+        spinBtn.addEventListener('click', spinRoulette);
+        resetBtn.addEventListener('click', resetRoulette);
+        completeBtn.addEventListener('click', completeDemon);
+        abandonBtn.addEventListener('click', abandonDemon);
+        exportBtn.addEventListener('click', exportData);
+        importBtn.addEventListener('click', importData);
+    }
+
+    // tourner la roulette
+    function spinRoulette() {
+        const mainListChecked = document.getElementById('mainList').checked;
+        const extendedListChecked = document.getElementById('extendedList').checked;
+        
+        let availableDemons = [];
+        
+        if (mainListChecked) {
+            availableDemons = availableDemons.concat(demons);
+        }
+        
+        if (extendedListChecked && mainListChecked) {
+            availableDemons = availableDemons.concat(demons.map(demon => ({
+                ...demon,
+                name: demon.name + " (Extended)"
+            })));
+        }
+        
+        if (availableDemons.length === 0) {
+            alert("Veuillez sélectionner au moins une liste !");
+            return;
+        }
+        
+        // Animation de sélection aléatoire
+        const resultDiv = document.getElementById('rouletteResult');
+        resultDiv.style.display = 'none';
+        
+        // animation de roulette
+        const spinBtn = document.getElementById('spinRoulette');
+        spinBtn.disabled = true;
+        let spins = 0;
+        const maxSpins = 20;
+        const spinInterval = setInterval(() => {
+            const randomDemon = availableDemons[Math.floor(Math.random() * availableDemons.length)];
+            displaySelectedDemon(randomDemon);
+            spins++;
+            
+            if (spins >= maxSpins) {
+                clearInterval(spinInterval);
+                const finalDemon = availableDemons[Math.floor(Math.random() * availableDemons.length)];
+                currentDemon = finalDemon;
+                displaySelectedDemon(finalDemon);
+                resultDiv.style.display = 'block';
+                spinBtn.disabled = false;
+                
+                // Sauvegarder dans l'historique
+                rouletteHistory.push({
+                    demon: finalDemon,
+                    date: new Date().toISOString(),
+                    completed: false,
+                    abandoned: false
+                });
+                localStorage.setItem('rouletteHistory', JSON.stringify(rouletteHistory));
+            }
+        }, 100);
+    }
+
+    function reattachModalEvents() {
+    // Fermer 
+    document.getElementById('closeModal').addEventListener('click', function() {
+        document.getElementById('demonModal').classList.remove('active');
+    });
+    
+    // Fermer en cliquant en dehors
+    document.getElementById('demonModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.classList.remove('active');
+        }
+    });
+}
+
+    // Afficher le démon sélectionné
+    function displaySelectedDemon(demon) {
+        document.getElementById('selectedDemonName').textContent = demon.name;
+        document.getElementById('selectedDemonDifficulty').textContent = `Difficulté: ${demon.difficulty}`;
+        document.getElementById('selectedDemonCreator').textContent = `Créateur: ${demon.creator} | Vérificateur: ${demon.verifier}`;
+        document.getElementById('selectedDemonImage').src = demon.image;
+    }
+
+    // Réinitialiser la roulette
+    function resetRoulette() {
+        document.getElementById('rouletteResult').style.display = 'none';
+        currentDemon = null;
+    }
+
+    // Terminer un démon
+    function completeDemon() {
+        if (currentDemon) {
+            const lastEntry = rouletteHistory[rouletteHistory.length - 1];
+            if (lastEntry && lastEntry.demon.id === currentDemon.id) {
+                lastEntry.completed = true;
+                lastEntry.completionDate = new Date().toISOString();
+                localStorage.setItem('rouletteHistory', JSON.stringify(rouletteHistory));
+                alert(`Félicitations ! Vous avez terminé ${currentDemon.name} !`);
+            }
+        }
+    }
+
+    // Abandonner un démon
+    function abandonDemon() {
+        if (currentDemon) {
+            const lastEntry = rouletteHistory[rouletteHistory.length - 1];
+            if (lastEntry && lastEntry.demon.id === currentDemon.id) {
+                lastEntry.abandoned = true;
+                lastEntry.abandonDate = new Date().toISOString();
+                localStorage.setItem('rouletteHistory', JSON.stringify(rouletteHistory));
+                alert(`Vous avez abandonné ${currentDemon.name}. Bonne chance pour le prochain !`);
+            }
+        }
+    }
+
+    // Exporter les données
+    function exportData() {
+        const data = {
+            rouletteHistory: rouletteHistory,
+            exportDate: new Date().toISOString()
+        };
+        
+        const dataStr = JSON.stringify(data, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        
+        const url = URL.createObjectURL(dataBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'france-gdps-roulette-data.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('Données exportées avec succès !');
+    }
+
+    // Importer les données
+    function importData() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = '.json';
+        
+        input.onchange = e => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = event => {
+                try {
+                    const importedData = JSON.parse(event.target.result);
+                    if (importedData.rouletteHistory) {
+                        rouletteHistory = importedData.rouletteHistory;
+                        localStorage.setItem('rouletteHistory', JSON.stringify(rouletteHistory));
+                        alert('Données importées avec succès !');
+                    } else {
+                        alert('Fichier invalide !');
+                    }
+                } catch (error) {
+                    alert('Erreur lors de l\'importation des données !');
+                }
+            };
+            
+            reader.readAsText(file);
+        };
+        
+        input.click();
+    }
+
+    // Mode sombre/clair
+    function initDarkMode() {
+        const darkModeToggle = document.querySelector('.nav__icon');
+        const body = document.body;
+        
+        darkModeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            
+            // Changer l'icône
+            const icon = this.querySelector('i');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+    }
+
+    
+function initNavigation() {
+    console.log("🚀 INIT NAVIGATION - Fonction appelée!");
+    
+    // Navigation header
+    document.querySelectorAll('.nav__tab').forEach(tab => {
+        tab.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetPage = this.getAttribute('data-page');
+            console.log("📱 Clic navigation:", targetPage);
+            showPage(targetPage);
+        });
+    });
+    
+    // Navigation footer  
+    document.querySelectorAll('footer a[data-page]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetPage = this.getAttribute('data-page');
+            console.log("👣 Clic footer:", targetPage);
+            showPage(targetPage);
+        });
+    });
+    
+    console.log("✅ Navigation initialisée -", document.querySelectorAll('.nav__tab').length, "onglets trouvés");
+}
+
+
+function showPage(pageId) {
+    console.log("🎯 Changement vers page:", pageId);
+    
+    // Cacher toutes les pages
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    // Désactiver tous les onglets  
+    document.querySelectorAll('.nav__tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Afficher nouvelle page
+    const targetPage = document.getElementById(pageId);
+    if (targetPage) {
+        targetPage.classList.add('active');
+        
+        // Activer l'onglet correspondant
+        const correspondingTab = document.querySelector(`[data-page="${pageId}"]`);
+        if (correspondingTab) {
+            correspondingTab.classList.add('active');
+        }
+        
+        // Recharger le contenu
+        if (pageId === 'list') {
+            renderDemonList();
+        }
+        
+        console.log("✅ Page affichée:", pageId);
+    }
+}
+</script>
+</body>
+</html>
